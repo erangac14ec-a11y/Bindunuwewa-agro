@@ -90,7 +90,15 @@ document.getElementById('openCart').onclick=()=>{document.getElementById('overla
 document.getElementById('checkout').onclick=()=>{let lines=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>{let p=products.find(x=>String(x.id)===String(id));return p?`${lang==='si'?p.si:p.en} x ${n}`:''}).filter(Boolean);if(!lines.length){alert(lang==='si'?'කරුණාකර නිෂ්පාදනයක් තෝරන්න.':'Please add a product first.');return;}let msg=(lang==='si'?'ආයුබෝවන් Bindunuwewa Agro, මට පහත නිෂ්පාදන ඇණවුම් කිරීමට/මිල විමසීමට අවශ්‍යයි:':'Hello Bindunuwewa Agro, I would like to order/enquire about:')+'\n'+lines.join('\n');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');};
 // Admin page is opened using the Admin Login link in the footer.
 const isAdminPage=new URLSearchParams(location.search).get('admin')==='1';
-if(isAdminPage){document.querySelector('header').style.display='none';document.querySelector('.hero').style.display='none';document.querySelector('main').style.display='none';document.querySelector('footer').style.display='none';document.getElementById('overlay').style.display='none';document.getElementById('adminPage').style.display='block';}
+if(isAdminPage){document.querySelector('header').style.display='none';document.querySelector('.hero').style.display='none';document.querySelector('main').style.display='none';document.querySelector('footer')if(isAdminPage){
+  document.querySelector('header').style.display='none';
+  document.querySelector('.hero').style.display='block';
+  document.querySelector('.hero').style.padding='0';
+  document.querySelector('main').style.display='none';
+  document.querySelector('footer').style.display='none';
+  document.getElementById('overlay').style.display='none';
+  document.getElementById('adminPage').style.display='block';
+}.style.display='none';document.getElementById('overlay').style.display='none';document.getElementById('adminPage').style.display='block';}
 const statusBox=document.getElementById('adminStatus');
 function setStatus(t){
   if(statusBox) statusBox.textContent=t;
