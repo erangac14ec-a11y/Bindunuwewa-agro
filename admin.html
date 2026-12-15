@@ -99,7 +99,27 @@ if(isAdminPage){document.querySelector('header').style.display='none';document.q
   document.getElementById('overlay').style.display='none';
   document.getElementById('adminPage').style.display='block';
 }.style.display='none';document.getElementById('overlay').style.display='none';document.getElementById('adminPage').style.display='block';}
-const statusBox=document.getElementById('adminStatus');
+// Admin page is opened using the Admin Login link in the footer.
+const isAdminPage = new URLSearchParams(location.search).get('admin') === '1';
+
+if (isAdminPage) {
+  document.querySelector('header')?.style.setProperty('display', 'none');
+
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    hero.style.display = 'block';
+    hero.style.padding = '0';
+
+    hero.querySelectorAll(':scope > :not(#adminPage)').forEach(el => {
+      el.style.display = 'none';
+    });
+  }
+
+  document.querySelector('main')?.style.setProperty('display', 'none');
+  document.querySelector('footer')?.style.setProperty('display', 'none');
+  document.getElementById('overlay')?.style.setProperty('display', 'none');
+  document.getElementById('adminPage')?.style.setProperty('display', 'block');
+}
 function setStatus(t){
   if(statusBox) statusBox.textContent=t;
   const loginStatus=document.getElementById('loginStatus');
